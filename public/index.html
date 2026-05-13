@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="hero-panel">
+      <div>
+        <p class="eyebrow">Face Recognition</p>
+        <h1>Smart face capture with name registration</h1>
+        <p class="hero-copy">Open the camera, scan a face, and save it with a name. If the face already exists, the website will greet it automatically.</p>
+      </div>
+      <div class="hero-card">
+        <span class="hero-tag">Local demo</span>
+        <p>Fast, client-friendly face detection based on browser camera access and face-api.js.</p>
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <section class="card video-panel">
+        <div class="video-frame">
+          <video id="video" autoplay muted playsinline></video>
+          <div id="label" class="video-label">Loading camera...</div>
+        </div>
+        <div class="status-bar">
+          <span class="status-title">Status</span>
+          <p id="status">Starting...</p>
+        </div>
+      </section>
+
+      <aside class="card info-panel">
+        <div class="info-block">
+          <h2>What happens next</h2>
+          <p>When the camera detects a new face, enter a name and save it. After registration, the system will recognize the face automatically on future visits.</p>
+        </div>
+
+        <div id="new-face-form" class="form-panel hidden">
+          <label for="nameInput">Recognition complete</label>
+          <p class="form-note">Enter a name to save this face to the local dataset.</p>
+          <input id="nameInput" type="text" placeholder="Type a name" />
+          <button id="saveButton" type="button">Save Face</button>
+        </div>
+
+        <div class="info-list">
+          <div><strong>Camera access</strong> is required for recognition.</div>
+          <div><strong>Saved faces</strong> are stored locally on the server.</div>
+          <div><strong>Recognize again</strong> by reopening the page and looking at the camera.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
